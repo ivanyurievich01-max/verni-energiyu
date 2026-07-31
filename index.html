@@ -239,6 +239,15 @@ section{padding:76px 0}
 .pricebox li:last-child{border-bottom:none}
 .pricebox li::before{content:"✓";color:var(--gold);font-weight:700}
 .secure{margin-top:14px;color:var(--grey2);font-size:12.5px}
+
+/* VALUE ANCHOR */
+.anchor{max-width:400px;margin:0 auto 26px}
+.anchor .ar{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.1);font-size:14px;color:var(--grey2);text-align:left}
+.anchor .ar b{color:var(--grey);white-space:nowrap;font-weight:600}
+.anchor .ar.hl{border-bottom:none}
+.anchor .ar.hl span{color:var(--white);font-weight:600}
+.anchor .ar.hl b{color:var(--gold);font-family:'Oswald',sans-serif;font-size:20px}
+.anchor .an{margin-top:10px;font-size:12.5px;color:var(--grey2);text-align:center}
 @media(max-width:480px){.btn{font-size:18px;padding:20px 22px}}
 
 /* GUARANTEE */
@@ -472,6 +481,12 @@ footer .brandline{display:flex;justify-content:center;margin-bottom:16px;opacity
       <div class="cap">30 дней, которые меняют самочувствие</div>
       <div class="now">990 ₽</div>
       <div class="usd">меньше, чем один поход в кафе · списание ≈ 12 $</div>
+      <div class="anchor rv">
+        <div class="ar"><span>Консультация эндокринолога</span><b>3 000–8 000 ₽</b></div>
+        <div class="ar"><span>Месяц с персональным тренером</span><b>5 000–20 000 ₽</b></div>
+        <div class="ar hl"><span>Эта программа — система на 30 дней</span><b>990 ₽</b></div>
+        <p class="an">Это не замена врачу или тренеру — это база, с которой любая их работа даёт больше.</p>
+      </div>
       <ul>
         <li>Начинаешь сегодня — доступ сразу после оплаты</li>
         <li>Весь маршрут: система, календарь, трекеры, тренировки</li>
