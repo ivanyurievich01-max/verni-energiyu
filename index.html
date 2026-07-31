@@ -102,17 +102,20 @@ section{padding:76px 0}
 .hero .sub b{color:var(--white)}
 .hero-badges{display:flex;gap:9px;justify-content:flex-start;flex-wrap:wrap;margin:24px 0 26px}
 .hero-badges div{border:1px solid var(--line);border-radius:999px;padding:8px 17px;font-size:13.5px;color:var(--gold);font-weight:600;background:rgba(232,163,61,.05)}
-.hero .price-line{text-align:center;color:var(--grey);font-size:15px;margin-bottom:20px}
-.hero .price-line b{font-family:'Oswald',sans-serif;color:var(--gold);font-size:26px;vertical-align:middle;margin-right:6px}
+.hero .price-line{text-align:center;color:var(--grey);font-size:18px;margin-bottom:12px}
+.hero .price-line b{font-family:'Oswald',sans-serif;color:var(--gold);font-size:33px;vertical-align:middle;margin-right:6px}
+.hero .access-line{text-align:center;color:var(--white);font-weight:600;font-size:15px;margin-bottom:16px}
+.hero .access-line span{color:var(--gold);margin-right:6px}
+.guar-line{text-align:center;color:var(--white);font-weight:600;font-size:14.5px;margin-top:12px}
 .hero-book{display:flex;justify-content:center}
-.hero-book .book{width:210px;height:292px;animation:floaty 5s ease-in-out infinite}
+.hero-book .book{width:240px;height:334px;animation:floaty 5s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:rotateY(-18deg) rotateX(4deg) translateY(0)}50%{transform:rotateY(-18deg) rotateX(4deg) translateY(-12px)}}
 @media(max-width:720px){
   .hero-grid{grid-template-columns:1fr;gap:30px}
   .hero h1,.hero .sub{text-align:center}
   .hero .sub{margin-left:auto;margin-right:auto}
   .hero-badges{justify-content:center}
-  .hero-book .book{width:180px;height:252px}
+  .hero-book .book{width:200px;height:278px}
 }
 
 /* AUTHOR */
@@ -236,6 +239,18 @@ section{padding:76px 0}
 .pricebox li:last-child{border-bottom:none}
 .pricebox li::before{content:"✓";color:var(--gold);font-weight:700}
 .secure{margin-top:14px;color:var(--grey2);font-size:12.5px}
+@media(max-width:480px){.btn{font-size:18px;padding:20px 22px}}
+
+/* GUARANTEE */
+.guar{margin-top:26px;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:28px 26px}
+.guar h3{color:var(--gold);font-size:19px;letter-spacing:.05em;margin-bottom:12px}
+.guar p{color:var(--grey);font-size:15.5px}
+.guar p b{color:var(--white)}
+
+/* STICKY MOBILE CTA */
+#stickybar{position:fixed;left:0;right:0;bottom:0;z-index:99;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,12,.93);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:none}
+#stickybar a{display:flex;justify-content:center;align-items:center;background:var(--gold-grad);color:#131313;text-decoration:none;font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:17px;padding:14px;border-radius:12px}
+@media(min-width:721px){#stickybar{display:none !important}}
 
 /* FAQ */
 .faq{margin-top:24px;display:grid;gap:10px}
@@ -270,13 +285,22 @@ footer .brandline{display:flex;justify-content:center;margin-bottom:16px;opacity
 
     <div class="hero-grid">
       <div>
-        <h1 class="rv on">После 30 энергия<br><span class="g">не должна исчезать</span></h1>
-        <p class="sub rv on">Если сил всё меньше — это не обязательно «возраст». Чаще это отсутствие системы. <b>30 дней. Одно действие в день.</b> И энергия начинает возвращаться.</p>
+        <h1 class="rv on">Верни энергию<br><span class="g">за 30 дней</span></h1>
+        <p class="sub rv on">Система для мужчин после 30, у которых работа, семья и ноль свободного времени. <b>Одно действие в день</b> — и уже к второй неделе легче вставать по утрам. Без таблеток, гормонов и жёстких диет.</p>
         <div class="hero-badges rv on">
-          <div>Без таблеток</div>
-          <div>Без гормонов</div>
-          <div>Только система</div>
+          <div>Без таблеток и гормонов</div>
+          <div>20–30 минут в день</div>
+          <div>Система, а не сила воли</div>
         </div>
+
+        <p class="price-line rv on"><b>990 ₽</b> — весь путь за 30 дней</p>
+        <p class="access-line rv on"><span>✓</span>Просыпаться легче — уже ко второй неделе</p>
+
+        <a class="btn rv on" href="https://buy.polar.sh/polar_cl_r5MRbub4wfbaPak82SpEixj67hFbo9rwZHc6G1uB9KA" onclick="fbq('track','InitiateCheckout')">
+          Начать 30 дней — 990 ₽
+          <small>Visa / Mastercard / Apple Pay · ≈ 12 $</small>
+        </a>
+        <p class="guar-line rv on">🛡️ 14 дней на возврат средств, если программа вам не подойдёт</p>
       </div>
       <div class="hero-book rv on">
         <div class="book">
@@ -288,14 +312,6 @@ footer .brandline{display:flex;justify-content:center;margin-bottom:16px;opacity
         </div>
       </div>
     </div>
-
-    <p class="price-line rv on"><b>990 ₽</b> · весь путь на 30 дней</p>
-
-    <a class="btn rv on" href="https://buy.polar.sh/polar_cl_r5MRbub4wfbaPak82SpEixj67hFbo9rwZHc6G1uB9KA" onclick="fbq('track','InitiateCheckout')">
-      Получить программу
-      <small>Мгновенный доступ после оплаты · ≈ 12 $</small>
-    </a>
-    <p class="under-btn rv on">Оплата картой любой страны · Visa / Mastercard / Apple Pay</p>
   </div>
 </header>
 
@@ -435,6 +451,20 @@ footer .brandline{display:flex;justify-content:center;margin-bottom:16px;opacity
   </div>
 </section>
 
+<!-- ============ TRUST / GUARANTEE ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker rv">Честный разговор</div>
+    <h2 class="rv">Почему здесь <span class="gold">нет отзывов</span></h2>
+    <p class="muted rv">Программа запущена недавно. Я мог бы «нарисовать» десяток отзывов со стоковыми фото — так делают многие. Я не буду. Первые участники сейчас проходят свои 30 дней — их истории появятся здесь: с реальными скриншотами, без ретуши.</p>
+    <div class="guar rv">
+      <h3>🛡 Вместо отзывов — гарантия</h3>
+      <p>Пройди первые 14 дней программы. Если не почувствуешь разницу — просто напиши мне на почту, и я <b>верну деньги</b>. Без вопросов, без анкет, без «докажи, что выполнял».</p>
+      <p style="margin-top:10px">Я живу этой системой годами и уверен в ней. Поэтому <b>рискую я, а не ты</b>.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ PRICE ============ -->
 <section style="padding-top:0" id="buy">
   <div class="wrap">
@@ -447,10 +477,11 @@ footer .brandline{display:flex;justify-content:center;margin-bottom:16px;opacity
         <li>Весь маршрут: система, календарь, трекеры, тренировки</li>
         <li>Закрытый Telegram-канал — поддержка на пути</li>
         <li>Привычки, которые остаются с тобой на годы</li>
+        <li>Гарантия возврата 14 дней — риск на мне, а не на тебе</li>
       </ul>
       <a class="btn" href="https://buy.polar.sh/polar_cl_r5MRbub4wfbaPak82SpEixj67hFbo9rwZHc6G1uB9KA" onclick="fbq('track','InitiateCheckout')">
-        Купить за 990 ₽
-        <small>Перейти к безопасной оплате</small>
+        Забрать программу за 990 ₽
+        <small>Доступ сразу после оплаты · Гарантия 14 дней</small>
       </a>
       <div class="secure">🔒 Безопасная оплата через Polar · Visa / Mastercard / Apple Pay</div>
     </div>
@@ -466,6 +497,14 @@ footer .brandline{display:flex;justify-content:center;margin-bottom:16px;opacity
       <details class="rv">
         <summary>Что входит в программу?</summary>
         <div class="a">30-дневная пошаговая система: список анализов, которые стоит проверить, к каким врачам обратиться, режим сна, питание, тренировки, ежедневные задания, трекеры, чек-листы и готовый план действий. Без сложной теории.</div>
+      </details>
+      <details class="rv">
+        <summary>Зачем платить, если всё есть на YouTube бесплатно?</summary>
+        <div class="a">Бесплатной информации — море, и именно поэтому она не работает: 40 советов из разных роликов не складываются в план. Ты платишь не за информацию, а за порядок: что делать сегодня, что завтра, в какой последовательности — и как не бросить на третий день. Информацию ты уже смотрел. Систему — ещё нет.</div>
+      </details>
+      <details class="rv">
+        <summary>Почему это сработает именно у меня? Я уже пробовал и бросал.</summary>
+        <div class="a">Программа построена именно для тех, кто бросал. Поэтому: одно действие в день (а не 20 правил сразу), два уровня нагрузки (начинаешь со своего) и правило срыва — не начинай заново, просто продолжи со следующего дня. Бросают не из-за слабой воли, а из-за плохой системы.</div>
       </details>
       <details class="rv">
         <summary>Нужно ли покупать БАДы или препараты?</summary>
@@ -484,6 +523,10 @@ footer .brandline{display:flex;justify-content:center;margin-bottom:16px;opacity
         <div class="a">Это учтено. Правило: не начинай заново и не ругай себя — просто продолжи со следующего дня. В программе есть отдельный раздел, как возвращаться после сбоя.</div>
       </details>
       <details class="rv">
+        <summary>А если мне не подойдёт?</summary>
+        <div class="a">Тогда я верну деньги. Пройди первые 14 дней — если не почувствуешь разницу, напиши мне на почту, и я сделаю возврат. Без вопросов и без анкет.</div>
+      </details>
+      <details class="rv">
         <summary>Это заменяет визит к врачу?</summary>
         <div class="a">Нет. Это система образа жизни, а не медицина. Она подсказывает, какие анализы обсудить с врачом, но не заменяет диагностику и лечение.</div>
       </details>
@@ -497,8 +540,8 @@ footer .brandline{display:flex;justify-content:center;margin-bottom:16px;opacity
     <h2 class="rv">Через 30 дней ты либо <span class="gold">с системой</span>,<br>либо там же, где сейчас</h2>
     <p class="sub rv">Без обещаний себе «с понедельника». Первый шаг — сегодня вечером.</p>
     <a class="btn rv" href="https://buy.polar.sh/polar_cl_r5MRbub4wfbaPak82SpEixj67hFbo9rwZHc6G1uB9KA" onclick="fbq('track','InitiateCheckout')">
-      Начать 30 дней — 990 ₽
-      <small>Мгновенный доступ · ≈ 12 $</small>
+      Начать сегодня вечером — 990 ₽
+      <small>Мгновенный доступ · Гарантия возврата 14 дней</small>
     </a>
   </div>
 </section>
@@ -512,10 +555,28 @@ footer .brandline{display:flex;justify-content:center;margin-bottom:16px;opacity
   </div>
 </footer>
 
+<div id="stickybar">
+  <a href="https://buy.polar.sh/polar_cl_r5MRbub4wfbaPak82SpEixj67hFbo9rwZHc6G1uB9KA" onclick="fbq('track','InitiateCheckout')">Начать 30 дней — 990 ₽</a>
+</div>
+
 <script>
 // scroll reveal
 const io = new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// sticky mobile CTA: показывается после первого экрана, прячется у блоков с кнопками
+(function(){
+  var bar=document.getElementById('stickybar');
+  if(!bar)return;
+  var zones=[].slice.call(document.querySelectorAll('.pricebox,.final'));
+  function nearBtn(){
+    return zones.some(function(z){var r=z.getBoundingClientRect();return r.top<window.innerHeight&&r.bottom>0});
+  }
+  window.addEventListener('scroll',function(){
+    if(window.innerWidth>720){bar.style.display='none';return}
+    bar.style.display=(window.scrollY>650&&!nearBtn())?'block':'none';
+  },{passive:true});
+})();
 </script>
 </body>
 </html>
