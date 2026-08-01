@@ -280,6 +280,14 @@ details .a{padding:0 20px 18px;color:var(--grey);font-size:14.5px}
 footer{padding:40px 0 60px;border-top:1px solid rgba(255,255,255,.05)}
 footer .disc{color:var(--grey2);font-size:12px;max-width:640px;margin:0 auto;text-align:center;line-height:1.6}
 footer .brandline{display:flex;justify-content:center;margin-bottom:16px;opacity:.75}
+/* LAUNCH COUNTDOWN */
+.launch{margin:14px 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.launch .lbl{font-size:13.5px;color:var(--gold);font-weight:600;letter-spacing:.02em}
+.cd{display:inline-flex;gap:5px}
+.cd b{background:rgba(232,163,61,.12);border:1px solid rgba(232,163,61,.35);color:#f0d9a8;font-family:'Oswald',sans-serif;font-weight:700;font-size:16px;min-width:32px;text-align:center;padding:4px 6px;border-radius:8px}
+.oldp{color:var(--grey2);text-decoration:line-through;font-weight:600}
+.pricebox .launch{justify-content:center}
+.pricebox .now .oldp{font-size:.42em;vertical-align:middle;margin-left:8px}
 </style>
 </head>
 <body>
@@ -302,12 +310,14 @@ footer .brandline{display:flex;justify-content:center;margin-bottom:16px;opacity
           <div>Система, а не сила воли</div>
         </div>
 
-        <p class="price-line rv on"><b>990 ₽</b> — весь путь за 30 дней</p>
+        <p class="price-line rv on"><b>990 ₽</b> <span class="oldp js-launch">2 900 ₽</span> — весь путь за 30 дней</p>
         <p class="access-line rv on"><span>✓</span>Просыпаться легче — уже ко второй неделе</p>
+
+        <div class="launch js-launch rv on"><span class="lbl">🔥 Цена запуска 990 ₽ сгорает через:</span><span class="cd" data-cd></span></div>
 
         <a class="btn rv on" href="https://app.lava.top/products/3115d57b-cdb1-4ba5-8f2a-055d7c391f23" onclick="fbq('track','InitiateCheckout')">
           Начать 30 дней — 990 ₽
-          <small>Visa / Mastercard / Apple Pay · ≈ 12 $</small>
+          <small>Visa / Mastercard · оплата в рублях</small>
         </a>
         <p class="guar-line rv on">🛡️ 14 дней на возврат средств, если программа вам не подойдёт</p>
       </div>
@@ -479,8 +489,9 @@ footer .brandline{display:flex;justify-content:center;margin-bottom:16px;opacity
   <div class="wrap">
     <div class="pricebox rv">
       <div class="cap">30 дней, которые меняют самочувствие</div>
-      <div class="now">990 ₽</div>
-      <div class="usd">меньше, чем один поход в кафе · списание ≈ 12 $</div>
+      <div class="now">990 ₽<span class="oldp js-launch">2 900 ₽</span></div>
+      <div class="usd">меньше, чем один поход в кафе · оплата в рублях</div>
+      <div class="launch js-launch"><span class="lbl">🔥 Цена запуска сгорает через:</span><span class="cd" data-cd></span></div>
       <div class="anchor rv">
         <div class="ar"><span>Консультация эндокринолога</span><b>3 000–8 000 ₽</b></div>
         <div class="ar"><span>Месяц с персональным тренером</span><b>5 000–20 000 ₽</b></div>
@@ -498,7 +509,7 @@ footer .brandline{display:flex;justify-content:center;margin-bottom:16px;opacity
         Забрать программу за 990 ₽
         <small>Доступ сразу после оплаты · Гарантия 14 дней</small>
       </a>
-      <div class="secure">🔒 Безопасная оплата через Polar · Visa / Mastercard / Apple Pay</div>
+      <div class="secure">🔒 Безопасная оплата через Lava · Visa / Mastercard · рубли</div>
     </div>
   </div>
 </section>
@@ -566,7 +577,7 @@ footer .brandline{display:flex;justify-content:center;margin-bottom:16px;opacity
     <div class="brandline">
       <svg width="26" height="30" viewBox="0 0 40 46" fill="none"><path d="M20 1 38 7v14c0 12-8 20-18 24C10 41 2 33 2 21V7L20 1z" stroke="#F0B646" stroke-width="2.4" fill="rgba(232,163,61,.08)"/><text x="20" y="29" text-anchor="middle" font-family="Oswald" font-size="17" font-weight="700" fill="#F0B646">T</text></svg>
     </div>
-    <p class="disc"><b>Pro.Testosteron</b> · «Тестостерон и энергия» — авторская система образа жизни, а не медицинская услуга. Программа не включает назначение препаратов или гормонов, не заменяет диагностику и лечение у врача и не гарантирует одинаковый результат каждому. При жалобах на здоровье обратись к специалисту. Оплата обрабатывается Polar Software Inc.</p>
+    <p class="disc"><b>Pro.Testosteron</b> · «Тестостерон и энергия» — авторская система образа жизни, а не медицинская услуга. Программа не включает назначение препаратов или гормонов, не заменяет диагностику и лечение у врача и не гарантирует одинаковый результат каждому. При жалобах на здоровье обратись к специалисту. Оплата обрабатывается сервисом lava.top.</p>
   </div>
 </footer>
 
@@ -592,6 +603,25 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
     bar.style.display=(window.scrollY>650&&!nearBtn())?'block':'none';
   },{passive:true});
 })();
+
+// Таймер акции — РЕАЛЬНЫЙ дедлайн. Поменяй дату на конец своей акции (местное время браузера).
+// Когда время истечёт, цена запуска и таймер автоматически скрываются.
+(function(){
+  var DEADLINE=new Date('2026-08-04T23:59:59');
+  function pad(n){return (n<10?'0':'')+n;}
+  var targets=[].slice.call(document.querySelectorAll('[data-cd]'));
+  var promo=[].slice.call(document.querySelectorAll('.js-launch'));
+  if(!targets.length)return;
+  function tick(){
+    var diff=DEADLINE.getTime()-Date.now();
+    if(diff<=0){promo.forEach(function(el){el.style.display='none';});return;}
+    var h=Math.floor(diff/3.6e6),m=Math.floor(diff%3.6e6/6e4),s=Math.floor(diff%6e4/1000);
+    var html='<b>'+pad(h)+'</b><b>'+pad(m)+'</b><b>'+pad(s)+'</b>';
+    targets.forEach(function(el){el.innerHTML=html;});
+    setTimeout(tick,1000);
+  }
+  tick();
+})();
 </script>
 </body>
 </html>
@@ -604,7 +634,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 
 </script>
-<script>(function(){function make(){var d=document.createElement('div');d.setAttribute('data-intl','1');d.setAttribute('style','margin:10px auto 0;max-width:540px;text-align:center;font-size:13px;line-height:1.6;color:#8b9099;');d.innerHTML='Цена одна для всех — <span style="color:#c9963e;font-weight:600;">990 руб / $12</span>. В вашей валюте примерно: Киргизия — 1050 сом · Казахстан — 5700 тенге · Армения — 4400 драм · Грузия — 32 лари · Беларусь — 35 BYN';return d;}function run(){[].slice.call(document.querySelectorAll('a.btn')).forEach(function(el){var s=(el.getAttribute('href')||'')+' '+(el.textContent||'');if(!/polar|990|купить|начать|получить программу/i.test(s))return;var ref=el,sib=el.nextElementSibling;if(sib&&/under-btn|secure/.test(sib.className||''))ref=sib;if(ref.nextElementSibling&&ref.nextElementSibling.getAttribute&&ref.nextElementSibling.getAttribute('data-intl'))return;ref.insertAdjacentElement('afterend',make());});}if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);})();</script></script>
+<script>(function(){function make(){var d=document.createElement('div');d.setAttribute('data-intl','1');d.setAttribute('style','margin:10px auto 0;max-width:540px;text-align:center;font-size:13px;line-height:1.6;color:#8b9099;');d.innerHTML='Цена одна для всех — <span style="color:#c9963e;font-weight:600;">990 ₽</span>. В вашей валюте примерно: Киргизия — 1050 сом · Казахстан — 5700 тенге · Армения — 4400 драм · Грузия — 32 лари · Беларусь — 35 BYN';return d;}function run(){[].slice.call(document.querySelectorAll('a.btn')).forEach(function(el){var s=(el.getAttribute('href')||'')+' '+(el.textContent||'');if(!/polar|990|купить|начать|получить программу/i.test(s))return;var ref=el,sib=el.nextElementSibling;if(sib&&/under-btn|secure/.test(sib.className||''))ref=sib;if(ref.nextElementSibling&&ref.nextElementSibling.getAttribute&&ref.nextElementSibling.getAttribute('data-intl'))return;ref.insertAdjacentElement('afterend',make());});}if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);})();</script></script>
 
 <script>(function(){function m(){var d=document.createElement('div');d.setAttribute('data-mail','1');d.setAttribute('style','margin:8px auto 0;max-width:540px;text-align:center;font-size:13px;font-weight:600;color:#c9963e;');d.textContent='📩 Программа придёт на вашу почту сразу после оплаты';return d;}function run(){[].slice.call(document.querySelectorAll('a.btn')).forEach(function(el){var s=(el.getAttribute('href')||'')+' '+(el.textContent||'');if(!/polar|990|купить|начать|получить программу/i.test(s))return;if(el.nextElementSibling&&el.nextElementSibling.getAttribute&&el.nextElementSibling.getAttribute('data-mail'))return;el.insertAdjacentElement('afterend',m());});}if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);})();</script></script>
 
