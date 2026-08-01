@@ -607,7 +607,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // Таймер акции — РЕАЛЬНЫЙ дедлайн. Поменяй дату на конец своей акции (местное время браузера).
 // Когда время истечёт, цена запуска и таймер автоматически скрываются.
 (function(){
-  var DEADLINE=new Date('2026-08-04T23:59:59');
+  var DEADLINE=new Date('2026-08-01T23:59:59');
   function pad(n){return (n<10?'0':'')+n;}
   var targets=[].slice.call(document.querySelectorAll('[data-cd]'));
   var promo=[].slice.call(document.querySelectorAll('.js-launch'));
